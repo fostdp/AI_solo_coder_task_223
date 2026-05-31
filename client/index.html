@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>合租屋清洁排班系统</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>🏠 合租屋清洁排班系统</h1>
+      <div class="header-actions">
+        <button class="btn-notification" id="notificationBtn" title="通知">
+          🔔 <span class="notification-badge" id="notificationBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="app-nav">
+      <button class="nav-item active" data-tab="dashboard">📊 概览</button>
+      <button class="nav-item" data-tab="members">👥 成员管理</button>
+      <button class="nav-item" data-tab="tasks">📋 任务管理</button>
+      <button class="nav-item" data-tab="schedule">📅 排班表</button>
+      <button class="nav-item" data-tab="checkin">✅ 打卡签到</button>
+      <button class="nav-item" data-tab="ranking">🏆 积分排行</button>
+      <button class="nav-item" data-tab="coupons">🎫 免做券</button>
+      <button class="nav-item" data-tab="statistics">📈 季度统计</button>
+      <button class="nav-item" data-tab="landlord">👨‍💼 房东视角</button>
+    </nav>
+
+    <main class="app-main">
+      <section id="dashboard" class="tab-content active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-info">
+              <div class="stat-value" id="memberCount">0</div>
+              <div class="stat-label">合租成员</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">📋</div>
+            <div class="stat-info">
+              <div class="stat-value" id="taskCount">0</div>
+              <div class="stat-label">清洁任务</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="completedTasks">0</div>
+              <div class="stat-label">已完成任务</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+              <div class="stat-value" id="totalPoints">0</div>
+              <div class="stat-label">总积分</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>今日任务</h3>
+          <div id="todayTasksList" class="task-list">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>本周排班预览</h3>
+          <div id="weekSchedulePreview" class="week-preview">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="members" class="tab-content">
+        <div class="section-header">
+          <h2>成员管理</h2>
+          <button class="btn-primary" onclick="openMemberModal()">+ 添加成员</button>
+        </div>
+        <div id="membersList" class="members-list">
+          <p class="empty-text">加载中...</p>
+        </div>
+      </section>
+
+      <section id="tasks" class="tab-content">
+        <div class="section-header">
+          <h2>任务管理</h2>
+          <button class="btn-primary" onclick="openTaskModal()">+ 添加任务</button>
+        </div>
+        <div id="tasksList" class="tasks-list">
+          <p class="empty-text">加载中...</p>
+        </div>
+      </section>
+
+      <section id="schedule" class="tab-content">
+        <div class="section-header">
+          <h2>排班表</h2>
+          <div class="schedule-tabs">
+            <button class="schedule-tab active" data-week="current">本周</button>
+            <button class="schedule-tab" data-week="next">下周</button>
+          </div>
+        </div>
+        <div id="scheduleContent">
+          <p class="empty-text">加载中...</p>
+        </div>
+      </section>
+
+      <section id="checkin" class="tab-content">
+        <h2>待完成任务</h2>
+        <div id="pendingTasks">
+          <p class="empty-text">加载中...</p>
+        </div>
+      </section>
+
+      <section id="ranking" class="tab-content">
+        <h2>积分排行榜</h2>
+        <div id="rankingList">
+          <p class="empty-text">加载中...</p>
+        </div>
+      </section>
+
+      <section id="coupons" class="tab-content">
+        <div class="section-header">
+          <h2>🎫 免做券系统</h2>
+        </div>
+        
+        <div class="stats-grid" id="couponStatsGrid">
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="myPoints">0</div>
+              <div class="stat-label">我的积分</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">🎫</div>
+            <div class="stat-info">
+              <div class="stat-value" id="myCoupons">0</div>
+              <div class="stat-label">我的免做券</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="usedCoupons">0</div>
+              <div class="stat-label">已使用</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>免做券商店</h3>
+          <div class="coupon-types-grid" id="couponTypesGrid">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <div class="section-header">
+            <h3>我的免做券</h3>
+            <select id="selectMemberForCoupons" class="member-select">
+              <option value="">选择成员</option>
+            </select>
+          </div>
+          <div class="coupons-list" id="myCouponsList">
+            <p class="empty-text">请选择成员查看</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>兑换记录</h3>
+          <div id="redeemLogsList" class="logs-list">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="statistics" class="tab-content">
+        <div class="section-header">
+          <h2>📈 季度统计</h2>
+          <div class="quarter-selector">
+            <select id="statYearSelect">
+              <option value="">选择年份</option>
+            </select>
+            <select id="statQuarterSelect">
+              <option value="1">第1季度 (1-3月)</option>
+              <option value="2">第2季度 (4-6月)</option>
+              <option value="3">第3季度 (7-9月)</option>
+              <option value="4">第4季度 (10-12月)</option>
+            </select>
+            <button class="btn-secondary" id="loadQuarterStatsBtn">加载</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" id="quarterStatsGrid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="quarterPeriod">-</div>
+              <div class="stat-label">统计周期</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="quarterCompleted">0</div>
+              <div class="stat-label">完成任务</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⭐</div>
+            <div class="stat-info">
+              <div class="stat-value" id="quarterPoints">0</div>
+              <div class="stat-label">总积分</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⚖️</div>
+            <div class="stat-info">
+              <div class="stat-value" id="quarterFairness">0</div>
+              <div class="stat-label">公平性评分</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>🆚 室友贡献对比</h3>
+          <div id="memberContributionChart" class="chart-container">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>📊 详细统计</h3>
+          <div id="memberStatsTable" class="stats-table-container">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>📝 公平性报告</h3>
+          <div id="fairnessReport">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>📊 月度趋势</h3>
+          <div id="monthlyTrends">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="landlord" class="tab-content">
+        <div class="section-header">
+          <h2>👨‍💼 房东视角</h2>
+        </div>
+
+        <div class="house-health-card" id="houseHealthCard">
+          <div class="health-score-display">
+            <div class="health-score-circle" id="healthScoreCircle">
+              <span class="health-score" id="healthScore">0</span>
+            </div>
+            <div class="health-label">
+              <h3 id="healthLevel">加载中</h3>
+              <p id="healthStatus">请稍候...</p>
+            </div>
+          </div>
+          <div class="health-issues" id="healthIssues">
+            <h4>💡 建议</h4>
+            <div id="healthRecommendations"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon">📅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="todayTaskCount">0</div>
+              <div class="stat-label">今日任务</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-info">
+              <div class="stat-value" id="todayCompleted">0</div>
+              <div class="stat-label">今日完成</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">⏰</div>
+            <div class="stat-info">
+              <div class="stat-value" id="pendingCount">0</div>
+              <div class="stat-label">待处理</div>
+            </div>
+          </div>
+          <div class="stat-card warning">
+            <div class="stat-icon">⚠️</div>
+            <div class="stat-info">
+              <div class="stat-value" id="overdueCount">0</div>
+              <div class="stat-label">逾期任务</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>👥 成员活跃度</h3>
+          <div id="memberActivityList" class="activity-list">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>🚨 预警中心</h3>
+          <div id="landlordAlerts" class="alerts-list">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <h3>🔔 最近提醒</h3>
+          <div id="recentRemindersList">
+            <p class="empty-text">加载中...</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="memberModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="memberModalTitle">添加成员</h3>
+          <button class="modal-close" onclick="closeMemberModal()">&times;</button>
+        </div>
+        <form id="memberForm">
+          <input type="hidden" id="memberId">
+          <div class="form-group">
+            <label>成员姓名 *</label>
+            <input type="text" id="memberName" required>
+          </div>
+          <div class="form-group">
+            <label>邮箱（可选）</label>
+            <input type="email" id="memberEmail">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeMemberModal()">取消</button>
+            <button type="submit" class="btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="taskModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="taskModalTitle">添加任务</h3>
+          <button class="modal-close" onclick="closeTaskModal()">&times;</button>
+        </div>
+        <form id="taskForm">
+          <input type="hidden" id="taskId">
+          <div class="form-group">
+            <label>任务名称 *</label>
+            <input type="text" id="taskName" required>
+          </div>
+          <div class="form-group">
+            <label>任务描述</label>
+            <textarea id="taskDescription" rows="3"></textarea>
+          </div>
+          <div class="form-group">
+            <label>任务权重（积分）</label>
+            <input type="number" id="taskWeight" min="1" value="1">
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="closeTaskModal()">取消</button>
+            <button type="submit" class="btn-primary">保存</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div id="notificationModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>通知中心</h3>
+          <button class="modal-close" onclick="closeNotificationModal()">&times;</button>
+        </div>
+        <div id="notificationList" class="notification-list">
+          <p class="empty-text">暂无通知</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

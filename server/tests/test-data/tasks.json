@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "扫地拖地",
+    "description": "清洁地板",
+    "weight": 1
+  },
+  {
+    "id": 2,
+    "name": "厨房清洁",
+    "description": "清洁厨房",
+    "weight": 2
+  },
+  {
+    "id": 3,
+    "name": "倒垃圾",
+    "description": "倾倒垃圾",
+    "weight": 1
+  }
+]

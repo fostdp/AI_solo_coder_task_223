@@ -1,0 +1,7 @@
+[
+  { "id": 1, "name": "扫地拖地", "description": "清洁地板", "weight": 1 },
+  { "id": 2, "name": "厨房清洁", "description": "清洁厨房台面和灶台", "weight": 2 },
+  { "id": 3, "name": "卫生间清洁", "description": "清洁卫生间", "weight": 2 },
+  { "id": 4, "name": "倒垃圾", "description": "倾倒所有垃圾桶", "weight": 1 },
+  { "id": 5, "name": "擦窗户", "description": "清洁窗户玻璃", "weight": 2 }
+]

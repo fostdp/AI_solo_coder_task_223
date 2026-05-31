@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1778464104046,
+    "weekStartDate": "2026-05-10T16:00:00.000Z",
+    "weekEndDate": "2026-05-16T16:00:00.000Z",
+    "assignments": [
+      {
+        "id": 1778464104047,
+        "day": "今天",
+        "date": "2026-05-10T16:00:00.000Z",
+        "taskId": 1,
+        "taskName": "任务1 (2分)",
+        "taskWeight": 2,
+        "memberId": 1778464104046,
+        "memberName": "张三",
+        "status": "pending",
+        "completedAt": null
+      },
+      {
+        "id": 1778464104048,
+        "day": "今天",
+        "date": "2026-05-10T16:00:00.000Z",
+        "taskId": 2,
+        "taskName": "任务2 (3分)",
+        "taskWeight": 3,
+        "memberId": 1778464104046,
+        "memberName": "张三",
+        "status": "pending",
+        "completedAt": null
+      }
+    ]
+  }
+]
